@@ -1,6 +1,7 @@
 import { Text } from "@cloudflare/kumo";
 import { useState } from "react";
 import { FileDropzone } from "#/shared/ui/file-dropzone";
+import { RecentUploads } from "./recent-uploads";
 
 export function UploadPage() {
 	const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
@@ -22,6 +23,8 @@ export function UploadPage() {
 					Selected: {selectedFiles.map((file) => file.name).join(", ")}
 				</Text>
 			)}
+
+			<RecentUploads />
 		</div>
 	);
 }
