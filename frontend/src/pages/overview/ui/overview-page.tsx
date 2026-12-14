@@ -2,6 +2,7 @@ import { type DateRange, Grid, Text } from "@cloudflare/kumo";
 import { useState } from "react";
 import { getDefaultPeriod, PeriodPicker } from "#/shared/ui/period-picker";
 import { KpiCard } from "./kpi-card";
+import { MetricBreakdown } from "./metric-breakdown";
 
 const KPIS = [
 	{
@@ -47,6 +48,8 @@ export function OverviewPage() {
 					<KpiCard key={kpi.metric} {...kpi} />
 				))}
 			</Grid>
+
+			<MetricBreakdown />
 		</div>
 	);
 }
