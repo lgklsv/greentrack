@@ -1,4 +1,10 @@
-import { Button, DatePicker, type DateRange, Popover } from "@cloudflare/kumo";
+import {
+	Button,
+	cn,
+	DatePicker,
+	type DateRange,
+	Popover,
+} from "@cloudflare/kumo";
 import { CalendarDotsIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
@@ -111,11 +117,12 @@ export function PeriodPicker({ value, onChange }: PeriodPickerProps) {
 								key={preset.label}
 								type="button"
 								onClick={() => selectPreset(preset)}
-								className={
+								className={cn(
+									"rounded-md px-3 py-1.5 text-left whitespace-nowrap",
 									preset === activePreset
-										? "rounded-md bg-kumo-contrast px-3 py-1.5 text-left whitespace-nowrap text-kumo-inverse"
-										: "rounded-md px-3 py-1.5 text-left whitespace-nowrap text-kumo-subtle hover:bg-kumo-control"
-								}
+										? "bg-kumo-contrast text-kumo-inverse"
+										: "text-kumo-subtle hover:bg-kumo-control",
+								)}
 							>
 								{preset.label}
 							</button>
