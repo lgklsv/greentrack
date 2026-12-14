@@ -1,8 +1,10 @@
+import { LinkProvider } from "@cloudflare/kumo";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
-import appCss from "../styles.css?url";
+import { RouterLink } from "#/shared/ui/router-link/router-link";
+import appCss from "../styles/index.css?url";
 
 export const Route = createRootRoute({
 	head: () => ({
@@ -35,7 +37,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<HeadContent />
 			</head>
 			<body>
-				{children}
+				<LinkProvider component={RouterLink}>{children}</LinkProvider>
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",

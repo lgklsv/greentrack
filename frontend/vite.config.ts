@@ -12,6 +12,11 @@ const config = defineConfig({
 		devtools(),
 		tailwindcss(),
 		tanstackStart({
+			router: {
+				entry: "app/router",
+				routesDirectory: "app/routes",
+				generatedRouteTree: "app/routeTree.gen.ts",
+			},
 			spa: { enabled: true, prerender: { outputPath: "/index" } },
 		}),
 		viteReact(),

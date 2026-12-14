@@ -1,10 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_app/")({
-	component: OverviewPage,
-});
-
-function OverviewPage() {
+export function OverviewPage() {
 	return (
 		<div>
 			<h1 className="text-2xl font-bold">Sustainability Overview</h1>
