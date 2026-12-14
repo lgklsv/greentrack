@@ -3,7 +3,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
-import { RouterLink } from "#/shared/ui/router-link/router-link";
+import { RouterLink } from "#/shared/ui/router-link";
 import appCss from "../styles/index.css?url";
 
 export const Route = createRootRoute({
