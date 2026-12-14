@@ -1,8 +1,10 @@
-import { type DateRange, LinkButton, Text } from "@cloudflare/kumo";
+import { type DateRange, Grid, LinkButton, Text } from "@cloudflare/kumo";
 import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { useParams } from "@tanstack/react-router";
 import { useState } from "react";
 import { getDefaultPeriod, PeriodPicker } from "#/shared/ui/period-picker";
+import { ConsumptionChart } from "./consumption-chart";
+import { DepartmentShareChart } from "./department-share-chart";
 import { MetricSummary } from "./metric-summary";
 
 const METRICS: Record<
@@ -13,6 +15,7 @@ const METRICS: Record<
 		total: number;
 		dailyAverage: number;
 		peak: number;
+		departments: number[];
 	}
 > = {
 	electricity: {
@@ -21,6 +24,7 @@ const METRICS: Record<
 		total: 42580,
 		dailyAverage: 1419.3,
 		peak: 1840,
+		departments: [14820, 11240, 7360, 5410, 3750],
 	},
 	water: {
 		label: "Water",
@@ -28,6 +32,7 @@ const METRICS: Record<
 		total: 1240,
 		dailyAverage: 41.3,
 		peak: 58.6,
+		departments: [412, 268, 195, 174, 191],
 	},
 	recycling: {
 		label: "Recycling",
@@ -35,12 +40,22 @@ const METRICS: Record<
 		total: 3850,
 		dailyAverage: 128.3,
 		peak: 176.4,
+		departments: [1180, 940, 760, 520, 450],
 	},
 };
 
+const DEPARTMENT_NAMES = [
+	"Engineering",
+	"Computer Science",
+	"Library",
+	"Administration",
+	"Student Housing",
+];
+
 export function MetricDetailsPage() {
 	const { metric } = useParams({ from: "/_app/metrics/$metric" });
-	const { label, ...summary } = METRICS[metric];
+	const { label, unit, total, dailyAverage, peak, departments } =
+		METRICS[metric];
 	const [period, setPeriod] = useState<DateRange | undefined>(getDefaultPeriod);
 
 	return (
@@ -61,7 +76,27 @@ export function MetricDetailsPage() {
 				<PeriodPicker value={period} onChange={setPeriod} />
 			</div>
 
-			<MetricSummary {...summary} />
+			<MetricSummary
+				unit={unit}
+				total={total}
+				dailyAverage={dailyAverage}
+				peak={peak}
+			/>
+
+			<Grid variant="2-1" gap="sm">
+				<ConsumptionChart
+					label={label}
+					unit={unit}
+					dailyAverage={dailyAverage}
+				/>
+				<DepartmentShareChart
+					unit={unit}
+					departments={DEPARTMENT_NAMES.map((name, index) => ({
+						name,
+						value: departments[index],
+					}))}
+				/>
+			</Grid>
 		</div>
 	);
 }

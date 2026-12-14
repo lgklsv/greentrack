@@ -1,4 +1,4 @@
-import { BarChart, LineChart } from "echarts/charts";
+import { BarChart, LineChart, PieChart } from "echarts/charts";
 import {
 	AriaComponent,
 	BrushComponent,
@@ -16,6 +16,7 @@ import { CanvasRenderer } from "echarts/renderers";
 echarts.use([
 	BarChart,
 	LineChart,
+	PieChart,
 	AriaComponent,
 	BrushComponent,
 	GridComponent,
