@@ -9,7 +9,9 @@ export function AppLayout() {
 			<div className="flex min-w-0 flex-1 flex-col overflow-y-auto bg-kumo-canvas">
 				<MobileTopBar />
 				<main className="flex-1 p-4 md:p-8">
-					<Outlet />
+					<div className="mx-auto w-full max-w-7xl">
+						<Outlet />
+					</div>
 				</main>
 			</div>
 		</Sidebar.Provider>

@@ -90,9 +90,14 @@ export function getDefaultPeriod() {
 type PeriodPickerProps = {
 	value: DateRange | undefined;
 	onChange: (range: DateRange | undefined) => void;
+	className?: string;
 };
 
-export function PeriodPicker({ value, onChange }: PeriodPickerProps) {
+export function PeriodPicker({
+	value,
+	onChange,
+	className,
+}: PeriodPickerProps) {
 	const [month, setMonth] = useState(value?.from ?? startOfToday());
 	const activePreset = findActivePreset(value);
 
@@ -105,7 +110,13 @@ export function PeriodPicker({ value, onChange }: PeriodPickerProps) {
 	return (
 		<Popover>
 			<Popover.Trigger
-				render={<Button variant="outline" icon={CalendarDotsIcon} />}
+				render={
+					<Button
+						variant="outline"
+						icon={CalendarDotsIcon}
+						className={className}
+					/>
+				}
 			>
 				{activePreset?.label ?? formatRange(value)}
 			</Popover.Trigger>

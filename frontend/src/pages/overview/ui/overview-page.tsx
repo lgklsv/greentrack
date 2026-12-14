@@ -1,5 +1,6 @@
-import { type DateRange, Grid, Text } from "@cloudflare/kumo";
+import { type DateRange, Grid } from "@cloudflare/kumo";
 import { useState } from "react";
+import { PageHeader } from "#/shared/ui/page-header";
 import { getDefaultPeriod, PeriodPicker } from "#/shared/ui/period-picker";
 import { DepartmentBreakdown } from "./department-breakdown";
 import { KpiCard } from "./kpi-card";
@@ -37,12 +38,10 @@ export function OverviewPage() {
 
 	return (
 		<div className="flex flex-col gap-6">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<Text variant="heading" size="lg" as="h1">
-					Sustainability Overview
-				</Text>
-				<PeriodPicker value={period} onChange={setPeriod} />
-			</div>
+			<PageHeader
+				title="Sustainability Overview"
+				actions={<PeriodPicker value={period} onChange={setPeriod} />}
+			/>
 
 			<Grid variant="1-3up" gap="sm">
 				{KPIS.map((kpi) => (

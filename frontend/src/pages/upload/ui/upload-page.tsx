@@ -1,6 +1,7 @@
 import { Text } from "@cloudflare/kumo";
 import { useState } from "react";
 import { FileDropzone } from "#/shared/ui/file-dropzone";
+import { PageHeader } from "#/shared/ui/page-header";
 import { RecentUploads } from "./recent-uploads";
 
 export function UploadPage() {
@@ -8,9 +9,7 @@ export function UploadPage() {
 
 	return (
 		<div className="flex flex-col gap-6">
-			<Text variant="heading" size="lg" as="h1">
-				Data Upload
-			</Text>
+			<PageHeader title="Data Upload" />
 
 			<FileDropzone
 				accept=".csv"

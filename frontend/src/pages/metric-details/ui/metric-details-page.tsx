@@ -1,7 +1,8 @@
-import { type DateRange, Grid, LinkButton, Text } from "@cloudflare/kumo";
+import { type DateRange, Grid, LinkButton } from "@cloudflare/kumo";
 import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { useParams } from "@tanstack/react-router";
 import { useState } from "react";
+import { PageHeader } from "#/shared/ui/page-header";
 import { getDefaultPeriod, PeriodPicker } from "#/shared/ui/period-picker";
 import { ConsumptionChart } from "./consumption-chart";
 import { DepartmentShareChart } from "./department-share-chart";
@@ -65,8 +66,9 @@ export function MetricDetailsPage() {
 
 	return (
 		<div className="flex flex-col gap-6">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<div className="flex items-center gap-3">
+			<PageHeader
+				title={label}
+				leading={
 					<LinkButton
 						href="/"
 						variant="outline"
@@ -74,12 +76,9 @@ export function MetricDetailsPage() {
 						icon={ArrowLeftIcon}
 						aria-label="Back to overview"
 					/>
-					<Text variant="heading" size="lg" as="h1">
-						{label}
-					</Text>
-				</div>
-				<PeriodPicker value={period} onChange={setPeriod} />
-			</div>
+				}
+				actions={<PeriodPicker value={period} onChange={setPeriod} />}
+			/>
 
 			<MetricSummary
 				unit={unit}
