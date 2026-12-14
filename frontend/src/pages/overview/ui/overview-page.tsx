@@ -1,6 +1,7 @@
 import { type DateRange, Grid, Text } from "@cloudflare/kumo";
 import { useState } from "react";
 import { getDefaultPeriod, PeriodPicker } from "#/shared/ui/period-picker";
+import { DepartmentBreakdown } from "./department-breakdown";
 import { KpiCard } from "./kpi-card";
 import { MetricBreakdown } from "./metric-breakdown";
 
@@ -50,6 +51,7 @@ export function OverviewPage() {
 			</Grid>
 
 			<MetricBreakdown />
+			<DepartmentBreakdown />
 		</div>
 	);
 }
