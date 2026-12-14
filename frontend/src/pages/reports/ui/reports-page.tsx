@@ -3,6 +3,7 @@ import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { PageHeader } from "#/shared/ui/page-header";
 import { getDefaultPeriod, PeriodPicker } from "#/shared/ui/period-picker";
+import { ReportPreview } from "./report-preview";
 
 type ReportFormat = "pdf" | "csv";
 
@@ -40,6 +41,8 @@ export function ReportsPage() {
 					Download
 				</Button>
 			</div>
+
+			<ReportPreview period={period} />
 		</div>
 	);
 }

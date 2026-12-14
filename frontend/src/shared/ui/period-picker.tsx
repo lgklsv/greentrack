@@ -77,7 +77,7 @@ function findActivePreset(range: DateRange | undefined) {
 	});
 }
 
-function formatRange(range: DateRange | undefined) {
+export function formatPeriod(range: DateRange | undefined) {
 	if (!range?.from) return "Select period";
 	if (!range.to) return dateFormat.format(range.from);
 	return dateFormat.formatRange(range.from, range.to);
@@ -118,7 +118,7 @@ export function PeriodPicker({
 					/>
 				}
 			>
-				{activePreset?.label ?? formatRange(value)}
+				{activePreset?.label ?? formatPeriod(value)}
 			</Popover.Trigger>
 			<Popover.Content className="p-0">
 				<div className="flex">
