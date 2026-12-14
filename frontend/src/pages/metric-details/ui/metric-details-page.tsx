@@ -6,6 +6,7 @@ import { getDefaultPeriod, PeriodPicker } from "#/shared/ui/period-picker";
 import { ConsumptionChart } from "./consumption-chart";
 import { DepartmentShareChart } from "./department-share-chart";
 import { MetricSummary } from "./metric-summary";
+import { RecordsTable } from "./records-table";
 
 const METRICS: Record<
 	string,
@@ -56,6 +57,10 @@ export function MetricDetailsPage() {
 	const { metric } = useParams({ from: "/_app/metrics/$metric" });
 	const { label, unit, total, dailyAverage, peak, departments } =
 		METRICS[metric];
+	const departmentValues = DEPARTMENT_NAMES.map((name, index) => ({
+		name,
+		value: departments[index],
+	}));
 	const [period, setPeriod] = useState<DateRange | undefined>(getDefaultPeriod);
 
 	return (
@@ -89,14 +94,10 @@ export function MetricDetailsPage() {
 					unit={unit}
 					dailyAverage={dailyAverage}
 				/>
-				<DepartmentShareChart
-					unit={unit}
-					departments={DEPARTMENT_NAMES.map((name, index) => ({
-						name,
-						value: departments[index],
-					}))}
-				/>
+				<DepartmentShareChart unit={unit} departments={departmentValues} />
 			</Grid>
+
+			<RecordsTable label={label} unit={unit} departments={departmentValues} />
 		</div>
 	);
 }
