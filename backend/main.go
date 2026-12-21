@@ -1,9 +1,14 @@
 package main
 
 import (
-	"fmt"
+	"log"
+	"net/http"
+
+	"github.com/lgklsv/greentrack/backend/internal/server"
 )
 
 func main() {
-	fmt.Println("Hello, World!")
+
+	router := server.NewRouter()
+	log.Fatal(http.ListenAndServe(":8080", router))
 }
