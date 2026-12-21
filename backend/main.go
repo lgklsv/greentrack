@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 
@@ -13,17 +14,23 @@ import (
 )
 
 func main() {
-	logger := zerolog.New(zerolog.ConsoleWriter{Out: os.Stdout}).With().Timestamp().Logger()
-
 	cfg, err := config.Load()
+
 	if err != nil {
-		logger.Fatal().Err(err).Msg("load config")
+		bootstrapLogger := zerolog.New(os.Stderr).With().Timestamp().Logger()
+		bootstrapLogger.Fatal().Err(err).Msg("load config")
 	}
+
+	var writer io.Writer = os.Stdout
+	if cfg.LogFormat == "console" {
+		writer = zerolog.ConsoleWriter{Out: os.Stdout}
+	}
+
+	logger := zerolog.New(writer).With().Timestamp().Logger()
 
 	if err := run(context.Background(), logger, cfg); err != nil {
 		logger.Fatal().Err(err).Msg("start server")
 	}
-
 }
 
 func run(ctx context.Context, logger zerolog.Logger, cfg config.Config) error {
