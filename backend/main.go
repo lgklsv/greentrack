@@ -9,6 +9,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/lgklsv/greentrack/backend/internal/config"
+	"github.com/lgklsv/greentrack/backend/internal/db/migrations"
 	"github.com/lgklsv/greentrack/backend/internal/server"
 	"github.com/rs/zerolog"
 )
@@ -44,6 +45,9 @@ func run(ctx context.Context, logger zerolog.Logger, cfg config.Config) error {
 
 	if err := pool.Ping(ctx); err != nil {
 		return fmt.Errorf("ping pool: %w", err)
+	}
+	if err := migrations.Up(cfg.DatabaseURL); err != nil {
+		return fmt.Errorf("migrate database: %w", err)
 	}
 
 	router := server.NewRouter(logger, pool)

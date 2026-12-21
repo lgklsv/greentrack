@@ -22,6 +22,11 @@ tasks:
       - go vet ./...
       - golangci-lint run ./...
 
+  db:docs:
+    desc: Regenerate docs/schema from the local database
+    cmds:
+      - tbls doc --rm-dist
+
   openapi:
     desc: Regenerate api/openapi.yaml from the registered operations
     cmds:

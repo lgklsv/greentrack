@@ -1,0 +1,593 @@
+{
+  "name": "greentrack",
+  "tables": [
+    {
+      "name": "public.departments",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "departments_pkey",
+          "def": "CREATE UNIQUE INDEX departments_pkey ON public.departments USING btree (id)",
+          "table": "public.departments",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "departments_name_key",
+          "def": "CREATE UNIQUE INDEX departments_name_key ON public.departments USING btree (name)",
+          "table": "public.departments",
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "departments_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.departments",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "departments_name_not_null",
+          "type": "n",
+          "def": "NOT NULL name",
+          "table": "public.departments",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "departments_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.departments",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "departments_name_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (name)",
+          "table": "public.departments",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.metric_types",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "unit",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "metric_types_pkey",
+          "def": "CREATE UNIQUE INDEX metric_types_pkey ON public.metric_types USING btree (id)",
+          "table": "public.metric_types",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "metric_types_name_key",
+          "def": "CREATE UNIQUE INDEX metric_types_name_key ON public.metric_types USING btree (name)",
+          "table": "public.metric_types",
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "metric_types_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.metric_types",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "metric_types_name_not_null",
+          "type": "n",
+          "def": "NOT NULL name",
+          "table": "public.metric_types",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "metric_types_unit_not_null",
+          "type": "n",
+          "def": "NOT NULL unit",
+          "table": "public.metric_types",
+          "referenced_table": "",
+          "columns": [
+            "unit"
+          ]
+        },
+        {
+          "name": "metric_types_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.metric_types",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "metric_types_name_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (name)",
+          "table": "public.metric_types",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.data_uploads",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "file_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "rows_total",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "records_imported",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "rows_rejected",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "uploaded_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "data_uploads_pkey",
+          "def": "CREATE UNIQUE INDEX data_uploads_pkey ON public.data_uploads USING btree (id)",
+          "table": "public.data_uploads",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "data_uploads_file_name_not_null",
+          "type": "n",
+          "def": "NOT NULL file_name",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "file_name"
+          ]
+        },
+        {
+          "name": "data_uploads_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "data_uploads_records_imported_check",
+          "type": "CHECK",
+          "def": "CHECK ((records_imported \u003e= 0))",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "records_imported"
+          ]
+        },
+        {
+          "name": "data_uploads_records_imported_not_null",
+          "type": "n",
+          "def": "NOT NULL records_imported",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "records_imported"
+          ]
+        },
+        {
+          "name": "data_uploads_rows_rejected_check",
+          "type": "CHECK",
+          "def": "CHECK ((rows_rejected \u003e= 0))",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "rows_rejected"
+          ]
+        },
+        {
+          "name": "data_uploads_rows_rejected_not_null",
+          "type": "n",
+          "def": "NOT NULL rows_rejected",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "rows_rejected"
+          ]
+        },
+        {
+          "name": "data_uploads_rows_total_check",
+          "type": "CHECK",
+          "def": "CHECK ((rows_total \u003e= 0))",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "rows_total"
+          ]
+        },
+        {
+          "name": "data_uploads_rows_total_not_null",
+          "type": "n",
+          "def": "NOT NULL rows_total",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "rows_total"
+          ]
+        },
+        {
+          "name": "data_uploads_status_check",
+          "type": "CHECK",
+          "def": "CHECK ((status = ANY (ARRAY['completed'::text, 'partial'::text, 'failed'::text])))",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "status"
+          ]
+        },
+        {
+          "name": "data_uploads_status_not_null",
+          "type": "n",
+          "def": "NOT NULL status",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "status"
+          ]
+        },
+        {
+          "name": "data_uploads_uploaded_at_not_null",
+          "type": "n",
+          "def": "NOT NULL uploaded_at",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "uploaded_at"
+          ]
+        },
+        {
+          "name": "data_uploads_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.data_uploads",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.sustainability_records",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "metric_type_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "department_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "data_upload_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "type": "numeric",
+          "nullable": false
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "sustainability_records_pkey",
+          "def": "CREATE UNIQUE INDEX sustainability_records_pkey ON public.sustainability_records USING btree (id)",
+          "table": "public.sustainability_records",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sustainability_records_metric_type_id_department_id_date_key",
+          "def": "CREATE UNIQUE INDEX sustainability_records_metric_type_id_department_id_date_key ON public.sustainability_records USING btree (metric_type_id, department_id, date)",
+          "table": "public.sustainability_records",
+          "columns": [
+            "metric_type_id",
+            "department_id",
+            "date"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "sustainability_records_data_upload_id_not_null",
+          "type": "n",
+          "def": "NOT NULL data_upload_id",
+          "table": "public.sustainability_records",
+          "referenced_table": "",
+          "columns": [
+            "data_upload_id"
+          ]
+        },
+        {
+          "name": "sustainability_records_date_not_null",
+          "type": "n",
+          "def": "NOT NULL date",
+          "table": "public.sustainability_records",
+          "referenced_table": "",
+          "columns": [
+            "date"
+          ]
+        },
+        {
+          "name": "sustainability_records_department_id_not_null",
+          "type": "n",
+          "def": "NOT NULL department_id",
+          "table": "public.sustainability_records",
+          "referenced_table": "",
+          "columns": [
+            "department_id"
+          ]
+        },
+        {
+          "name": "sustainability_records_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.sustainability_records",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sustainability_records_metric_type_id_not_null",
+          "type": "n",
+          "def": "NOT NULL metric_type_id",
+          "table": "public.sustainability_records",
+          "referenced_table": "",
+          "columns": [
+            "metric_type_id"
+          ]
+        },
+        {
+          "name": "sustainability_records_value_check",
+          "type": "CHECK",
+          "def": "CHECK ((value \u003e= (0)::numeric))",
+          "table": "public.sustainability_records",
+          "referenced_table": "",
+          "columns": [
+            "value"
+          ]
+        },
+        {
+          "name": "sustainability_records_value_not_null",
+          "type": "n",
+          "def": "NOT NULL value",
+          "table": "public.sustainability_records",
+          "referenced_table": "",
+          "columns": [
+            "value"
+          ]
+        },
+        {
+          "name": "sustainability_records_department_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (department_id) REFERENCES departments(id)",
+          "table": "public.sustainability_records",
+          "referenced_table": "public.departments",
+          "columns": [
+            "department_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sustainability_records_metric_type_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (metric_type_id) REFERENCES metric_types(id)",
+          "table": "public.sustainability_records",
+          "referenced_table": "public.metric_types",
+          "columns": [
+            "metric_type_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sustainability_records_data_upload_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (data_upload_id) REFERENCES data_uploads(id)",
+          "table": "public.sustainability_records",
+          "referenced_table": "public.data_uploads",
+          "columns": [
+            "data_upload_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sustainability_records_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.sustainability_records",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sustainability_records_metric_type_id_department_id_date_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (metric_type_id, department_id, date)",
+          "table": "public.sustainability_records",
+          "referenced_table": "",
+          "columns": [
+            "metric_type_id",
+            "department_id",
+            "date"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "table": "public.sustainability_records",
+      "columns": [
+        "department_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.departments",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (department_id) REFERENCES departments(id)"
+    },
+    {
+      "table": "public.sustainability_records",
+      "columns": [
+        "metric_type_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.metric_types",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (metric_type_id) REFERENCES metric_types(id)"
+    },
+    {
+      "table": "public.sustainability_records",
+      "columns": [
+        "data_upload_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.data_uploads",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (data_upload_id) REFERENCES data_uploads(id)"
+    }
+  ],
+  "driver": {
+    "name": "postgres",
+    "database_version": "PostgreSQL 18.7 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "meta": {
+      "current_schema": "public",
+      "search_paths": [
+        "greentrack",
+        "public"
+      ],
+      "dict": {
+        "Functions": "Stored procedures and functions"
+      }
+    }
+  }
+}

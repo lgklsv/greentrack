@@ -1,0 +1,6 @@
+dsn: postgres://greentrack:greentrack@localhost:5432/greentrack?sslmode=disable
+docPath: docs/schema
+exclude:
+  - public.schema_migrations
+er:
+  hideDef: true
