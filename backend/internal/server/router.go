@@ -1,16 +1,24 @@
 package server
 
 import (
-	"fmt"
+	"context"
 	"net/http"
 	"time"
 
+	"github.com/danielgtaylor/huma/v2"
+	"github.com/danielgtaylor/huma/v2/adapters/humachi"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/hlog"
 )
+
+type HealthOutput struct {
+	Body struct {
+		Status string `json:"status" example:"ok"`
+	}
+}
 
 func NewRouter(logger zerolog.Logger, pool *pgxpool.Pool) *chi.Mux {
 	router := chi.NewRouter()
@@ -27,19 +35,22 @@ func NewRouter(logger zerolog.Logger, pool *pgxpool.Pool) *chi.Mux {
 		middleware.Recoverer,
 	)
 
-	router.Get("/health", func(w http.ResponseWriter, r *http.Request) {
-		err := pool.Ping(r.Context())
+	config := huma.DefaultConfig("GreenTrack API", "1.0.0")
+	config.DocsRenderer = huma.DocsRendererSwaggerUI
 
+	api := humachi.New(router, config)
+
+	huma.Get(api, "/health", func(ctx context.Context, input *struct{}) (*HealthOutput, error) {
+		err := pool.Ping(ctx)
 		if err != nil {
-			hlog.FromRequest(r).Error().Err(err).Msg("failed to ping database")
-			w.WriteHeader(http.StatusServiceUnavailable)
-			return
+			zerolog.Ctx(ctx).Error().Err(err).Msg("failed to ping database")
+			return nil, huma.Error503ServiceUnavailable("failed to ping database")
 		}
 
-		_, err = fmt.Fprint(w, "OK")
-		if err != nil {
-			hlog.FromRequest(r).Error().Err(err).Msg("failed to write response")
-		}
+		out := &HealthOutput{}
+		out.Body.Status = "ok"
+		return out, nil
 	})
+
 	return router
 }
