@@ -1,14 +1,26 @@
 package main
 
 import (
-	"log"
 	"net/http"
+	"os"
 
 	"github.com/lgklsv/greentrack/backend/internal/server"
+	"github.com/rs/zerolog"
 )
 
 func main() {
 
-	router := server.NewRouter()
-	log.Fatal(http.ListenAndServe(":8080", router))
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	logger := zerolog.New(zerolog.ConsoleWriter{Out: os.Stdout}).With().Timestamp().Logger()
+
+	logger.Info().Str("port", port).Msg("Starting server...")
+
+	router := server.NewRouter(logger)
+
+	err := http.ListenAndServe(":"+port, router)
+	logger.Fatal().Err(err).Msg("Server stopped")
 }
