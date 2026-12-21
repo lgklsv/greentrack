@@ -28,7 +28,15 @@ func NewRouter(logger zerolog.Logger, pool *pgxpool.Pool) *chi.Mux {
 	)
 
 	router.Get("/health", func(w http.ResponseWriter, r *http.Request) {
-		_, err := fmt.Fprint(w, "OK")
+		err := pool.Ping(r.Context())
+
+		if err != nil {
+			hlog.FromRequest(r).Error().Err(err).Msg("failed to ping database")
+			w.WriteHeader(http.StatusServiceUnavailable)
+			return
+		}
+
+		_, err = fmt.Fprint(w, "OK")
 		if err != nil {
 			hlog.FromRequest(r).Error().Err(err).Msg("failed to write response")
 		}
