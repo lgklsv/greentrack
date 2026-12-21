@@ -1,0 +1,28 @@
+version: "3"
+
+tasks:
+  dev:
+    desc: Run the API server locally
+    cmds:
+      - go run .
+
+  db:up:
+    desc: Start local Postgres
+    cmds:
+      - docker compose up -d --wait
+
+  db:down:
+    desc: Stop local Postgres
+    cmds:
+      - docker compose down
+
+  lint:
+    desc: Run vet and golangci-lint
+    cmds:
+      - go vet ./...
+      - golangci-lint run ./...
+
+  openapi:
+    desc: Regenerate api/openapi.yaml from the registered operations
+    cmds:
+      - go run ./cmd/openapi > api/openapi.yaml

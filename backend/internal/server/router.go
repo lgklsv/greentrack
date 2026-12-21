@@ -14,12 +14,6 @@ import (
 	"github.com/rs/zerolog/hlog"
 )
 
-type HealthOutput struct {
-	Body struct {
-		Status string `json:"status" example:"ok"`
-	}
-}
-
 func NewRouter(logger zerolog.Logger, pool *pgxpool.Pool) *chi.Mux {
 	router := chi.NewRouter()
 
@@ -35,6 +29,18 @@ func NewRouter(logger zerolog.Logger, pool *pgxpool.Pool) *chi.Mux {
 		middleware.Recoverer,
 	)
 
+	NewAPI(router, pool)
+
+	return router
+}
+
+type HealthOutput struct {
+	Body struct {
+		Status string `json:"status" example:"ok"`
+	}
+}
+
+func NewAPI(router chi.Router, pool *pgxpool.Pool) huma.API {
 	config := huma.DefaultConfig("GreenTrack API", "1.0.0")
 	config.DocsRenderer = huma.DocsRendererSwaggerUI
 
@@ -52,5 +58,5 @@ func NewRouter(logger zerolog.Logger, pool *pgxpool.Pool) *chi.Mux {
 		return out, nil
 	})
 
-	return router
+	return api
 }
