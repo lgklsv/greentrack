@@ -27,6 +27,11 @@ tasks:
     cmds:
       - tbls doc --rm-dist
 
+  sqlc:
+    desc: Regenerate Go code from internal/db/queries
+    cmds:
+      - sqlc generate
+
   openapi:
     desc: Regenerate api/openapi.yaml from the registered operations
     cmds:
