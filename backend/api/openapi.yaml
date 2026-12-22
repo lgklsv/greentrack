@@ -1,5 +1,31 @@
 components:
   schemas:
+    CreateUploadOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/CreateUploadOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        errors:
+          items:
+            $ref: "#/components/schemas/RowError"
+          type:
+            - array
+            - "null"
+        skipped:
+          format: int64
+          type: integer
+        upload:
+          $ref: "#/components/schemas/Upload"
+      required:
+        - upload
+        - errors
+        - skipped
+      type: object
     ErrorDetail:
       additionalProperties: false
       properties:
@@ -94,6 +120,18 @@ components:
             - "null"
       required:
         - uploads
+      type: object
+    RowError:
+      additionalProperties: false
+      properties:
+        line:
+          format: int64
+          type: integer
+        message:
+          type: string
+      required:
+        - line
+        - message
       type: object
     Upload:
       additionalProperties: false
@@ -191,3 +229,35 @@ paths:
                 $ref: "#/components/schemas/ErrorModel"
           description: Error
       summary: Get uploads
+    post:
+      operationId: post-uploads
+      requestBody:
+        content:
+          multipart/form-data:
+            encoding:
+              file:
+                contentType: application/octet-stream
+            schema:
+              properties:
+                file:
+                  contentEncoding: binary
+                  contentMediaType: application/octet-stream
+                  format: binary
+                  type: string
+              required:
+                - file
+              type: object
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateUploadOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Post uploads

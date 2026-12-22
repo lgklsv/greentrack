@@ -19,7 +19,7 @@ type Service struct {
 
 type UploadResult struct {
 	Upload  db.DataUpload
-	Errors  []rowError
+	Errors  []RowError
 	Skipped int
 }
 
@@ -55,6 +55,10 @@ func (s *Service) metricTypeIDs(ctx context.Context) (map[string]int64, error) {
 	return ids, nil
 }
 
+func (s *Service) List(ctx context.Context, limit, offset int32) ([]db.DataUpload, error) {
+	return s.queries.ListUploads(ctx, db.ListUploadsParams{Limit: limit, Offset: offset})
+}
+
 func (s *Service) Upload(ctx context.Context, fileName string, file io.Reader) (UploadResult, error) {
 
 	parseResult, err := parse(file)
@@ -68,7 +72,7 @@ func (s *Service) Upload(ctx context.Context, fileName string, file io.Reader) (
 		}
 		return UploadResult{
 			Upload: upload,
-			Errors: []rowError{{line: 1, message: err.Error()}},
+			Errors: []RowError{{Line: 1, Message: err.Error()}},
 		}, nil
 	}
 
@@ -85,8 +89,8 @@ func (s *Service) Upload(ctx context.Context, fileName string, file io.Reader) (
 	valid, rejected := splitByDepartment(parseResult.rows, departments)
 
 	rowErrors := append(parseResult.errors, rejected...)
-	slices.SortFunc(rowErrors, func(a, b rowError) int {
-		return cmp.Compare(a.line, b.line)
+	slices.SortFunc(rowErrors, func(a, b RowError) int {
+		return cmp.Compare(a.Line, b.Line)
 	})
 
 	rowsRejected := int32(len(rowErrors))
@@ -167,16 +171,16 @@ func (s *Service) Upload(ctx context.Context, fileName string, file io.Reader) (
 	}, nil
 }
 
-func splitByDepartment(rows []row, departments map[string]int64) ([]row, []rowError) {
+func splitByDepartment(rows []row, departments map[string]int64) ([]row, []RowError) {
 
 	valid := make([]row, 0, len(rows))
-	rejected := make([]rowError, 0, len(rows))
+	rejected := make([]RowError, 0, len(rows))
 
 	for _, row := range rows {
 		if _, ok := departments[strings.ToLower(row.department)]; ok {
 			valid = append(valid, row)
 		} else {
-			rejected = append(rejected, rowError{line: row.line, message: fmt.Sprintf("unknown department %q", row.department)})
+			rejected = append(rejected, RowError{Line: row.line, Message: fmt.Sprintf("unknown department %q", row.department)})
 		}
 	}
 

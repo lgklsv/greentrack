@@ -30,14 +30,14 @@ type row struct {
 	values     map[string]float64
 }
 
-type rowError struct {
-	line    int
-	message string
+type RowError struct {
+	Line    int    `json:"line"`
+	Message string `json:"message"`
 }
 
 type parseResult struct {
 	rows      []row
-	errors    []rowError
+	errors    []RowError
 	rowsTotal int
 }
 
@@ -58,7 +58,7 @@ func parse(r io.Reader) (parseResult, error) {
 	res := parseResult{
 		rowsTotal: 0,
 		rows:      make([]row, 0),
-		errors:    make([]rowError, 0),
+		errors:    make([]RowError, 0),
 	}
 
 	cols, err := parseHeader(firstLine)
@@ -76,7 +76,7 @@ func parse(r io.Reader) (parseResult, error) {
 
 		var parseErr *csv.ParseError
 		if errors.As(err, &parseErr) {
-			res.errors = append(res.errors, rowError{line: line, message: parseErr.Err.Error()})
+			res.errors = append(res.errors, RowError{Line: line, Message: parseErr.Err.Error()})
 			continue
 		}
 
@@ -86,7 +86,7 @@ func parse(r io.Reader) (parseResult, error) {
 
 		parsed, err := parseRow(record, cols)
 		if err != nil {
-			res.errors = append(res.errors, rowError{line: line, message: err.Error()})
+			res.errors = append(res.errors, RowError{Line: line, Message: err.Error()})
 			continue
 		}
 		parsed.line = line
@@ -123,7 +123,7 @@ func parseRow(record []string, cols columns) (row, error) {
 		}
 
 		if value < 0 {
-			return row{}, fmt.Errorf("invalid %s value %q, must be negative", metric, s)
+			return row{}, fmt.Errorf("invalid %s value %q, must not be negative", metric, s)
 		}
 
 		values[metric] = value

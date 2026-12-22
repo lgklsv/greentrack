@@ -10,7 +10,7 @@ import (
 )
 
 type Handler struct {
-	queries *db.Queries
+	service *Service
 }
 
 type Upload struct {
@@ -46,16 +46,17 @@ func newUpload(u db.DataUpload) Upload {
 	}
 }
 
-func Register(api huma.API, queries *db.Queries) {
-	h := &Handler{queries: queries}
+func Register(api huma.API, service *Service) {
+	h := &Handler{service: service}
+
 	huma.Get(api, "/uploads", h.ListUploads)
+	huma.Post(api, "/uploads", h.CreateUpload, func(o *huma.Operation) {
+		o.MaxBodyBytes = 5 << 20
+	})
 }
 
 func (h *Handler) ListUploads(ctx context.Context, input *ListUploadsInput) (*ListUploadsOutput, error) {
-	uploads, err := h.queries.ListUploads(ctx, db.ListUploadsParams{
-		Limit:  input.Limit,
-		Offset: input.Offset,
-	})
+	uploads, err := h.service.List(ctx, input.Limit, input.Offset)
 	if err != nil {
 		zerolog.Ctx(ctx).Error().Err(err).Msg("list uploads")
 		return nil, huma.Error500InternalServerError("internal server error")
@@ -68,5 +69,38 @@ func (h *Handler) ListUploads(ctx context.Context, input *ListUploadsInput) (*Li
 
 	out := &ListUploadsOutput{}
 	out.Body.Uploads = newUploads
+	return out, nil
+}
+
+type CreateUploadForm struct {
+	File huma.FormFile `form:"file" required:"true"`
+}
+
+type CreateUploadInput struct {
+	RawBody huma.MultipartFormFiles[CreateUploadForm]
+}
+
+type CreateUploadOutput struct {
+	Body struct {
+		Upload  Upload     `json:"upload"`
+		Errors  []RowError `json:"errors"`
+		Skipped int        `json:"skipped"`
+	}
+}
+
+func (h *Handler) CreateUpload(ctx context.Context, input *CreateUploadInput) (*CreateUploadOutput, error) {
+	file := input.RawBody.Data().File
+	result, err := h.service.Upload(ctx, file.Filename, file)
+
+	if err != nil {
+		zerolog.Ctx(ctx).Error().Err(err).Msg("upload")
+		return nil, huma.Error500InternalServerError("internal server error")
+	}
+
+	out := &CreateUploadOutput{}
+	out.Body.Upload = newUpload(result.Upload)
+
+	out.Body.Errors = result.Errors
+	out.Body.Skipped = result.Skipped
 	return out, nil
 }

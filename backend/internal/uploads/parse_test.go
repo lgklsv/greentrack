@@ -91,11 +91,11 @@ func TestParse(t *testing.T) {
 	if len(res.errors) != 2 {
 		t.Fatalf("errors = %d, want 2", len(res.errors))
 	}
-	if res.errors[0].line != 4 {
-		t.Errorf("errors[0].line = %d, want 4", res.errors[0].line)
+	if res.errors[0].Line != 4 {
+		t.Errorf("errors[0].Line = %d, want 4", res.errors[0].Line)
 	}
-	if res.errors[1].line != 5 {
-		t.Errorf("errors[1].line = %d, want 5", res.errors[1].line)
+	if res.errors[1].Line != 5 {
+		t.Errorf("errors[1].Line = %d, want 5", res.errors[1].Line)
 	}
 }
 
