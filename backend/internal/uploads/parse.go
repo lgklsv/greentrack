@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -117,7 +118,7 @@ func parseRow(record []string, cols columns) (row, error) {
 
 		value, err := strconv.ParseFloat(s, 64)
 
-		if err != nil {
+		if err != nil || math.IsNaN(value) || math.IsInf(value, 0) {
 			return row{}, fmt.Errorf("invalid %s value %q", metric, s)
 		}
 

@@ -55,6 +55,8 @@ func TestParseRow(t *testing.T) {
 		{"non-numeric value", []string{"2026-01-01", "Library", "abc", ""}, true},
 		{"negative value", []string{"2026-01-01", "Library", "-5", ""}, true},
 		{"all metrics empty", []string{"2026-01-01", "Library", "", ""}, true},
+		{"NaN value", []string{"2026-01-01", "Library", "NaN", ""}, true},
+		{"infinite value", []string{"2026-01-01", "Library", "Inf", ""}, true},
 	}
 
 	for _, tt := range tests {
