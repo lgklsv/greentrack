@@ -63,7 +63,7 @@ func parse(r io.Reader) (parseResult, error) {
 
 	cols, err := parseHeader(firstLine)
 	if err != nil {
-		return parseResult{}, fmt.Errorf("parse header: %w", err)
+		return parseResult{}, err
 	}
 
 	for {
