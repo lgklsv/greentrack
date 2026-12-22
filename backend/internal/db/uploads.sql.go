@@ -7,7 +7,96 @@ package db
 
 import (
 	"context"
+	"time"
 )
+
+const createUpload = `-- name: CreateUpload :one
+INSERT INTO data_uploads (
+    file_name,
+    status,
+    rows_rejected,
+    rows_total,
+    records_imported
+) VALUES ($1, $2, $3, $4, $5) RETURNING id, file_name, status, rows_total, records_imported, rows_rejected, uploaded_at
+`
+
+type CreateUploadParams struct {
+	FileName        string
+	Status          string
+	RowsRejected    int32
+	RowsTotal       int32
+	RecordsImported int32
+}
+
+func (q *Queries) CreateUpload(ctx context.Context, arg CreateUploadParams) (DataUpload, error) {
+	row := q.db.QueryRow(ctx, createUpload,
+		arg.FileName,
+		arg.Status,
+		arg.RowsRejected,
+		arg.RowsTotal,
+		arg.RecordsImported,
+	)
+	var i DataUpload
+	err := row.Scan(
+		&i.ID,
+		&i.FileName,
+		&i.Status,
+		&i.RowsTotal,
+		&i.RecordsImported,
+		&i.RowsRejected,
+		&i.UploadedAt,
+	)
+	return i, err
+}
+
+const finishUpload = `-- name: FinishUpload :exec
+UPDATE data_uploads
+SET status = $2, records_imported = $3
+WHERE id = $1
+`
+
+type FinishUploadParams struct {
+	ID              int64
+	Status          string
+	RecordsImported int32
+}
+
+func (q *Queries) FinishUpload(ctx context.Context, arg FinishUploadParams) error {
+	_, err := q.db.Exec(ctx, finishUpload, arg.ID, arg.Status, arg.RecordsImported)
+	return err
+}
+
+const insertRecord = `-- name: InsertRecord :execrows
+INSERT INTO sustainability_records (
+    metric_type_id,
+    department_id,
+    value,
+    date,
+    data_upload_id
+) VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING
+`
+
+type InsertRecordParams struct {
+	MetricTypeID int64
+	DepartmentID int64
+	Value        float64
+	Date         time.Time
+	DataUploadID int64
+}
+
+func (q *Queries) InsertRecord(ctx context.Context, arg InsertRecordParams) (int64, error) {
+	result, err := q.db.Exec(ctx, insertRecord,
+		arg.MetricTypeID,
+		arg.DepartmentID,
+		arg.Value,
+		arg.Date,
+		arg.DataUploadID,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
 
 const listUploads = `-- name: ListUploads :many
 SELECT id, file_name, status, rows_total, records_imported, rows_rejected, uploaded_at FROM data_uploads 

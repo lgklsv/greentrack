@@ -6,8 +6,6 @@ package db
 
 import (
 	"time"
-
-	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type DataUpload struct {
@@ -36,6 +34,6 @@ type SustainabilityRecord struct {
 	MetricTypeID int64
 	DepartmentID int64
 	DataUploadID int64
-	Value        pgtype.Numeric
+	Value        float64
 	Date         time.Time
 }
