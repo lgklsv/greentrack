@@ -10,6 +10,8 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/lgklsv/greentrack/backend/internal/db"
+	"github.com/lgklsv/greentrack/backend/internal/uploads"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/hlog"
 )
@@ -57,6 +59,8 @@ func NewAPI(router chi.Router, pool *pgxpool.Pool) huma.API {
 		out.Body.Status = "ok"
 		return out, nil
 	})
+
+	uploads.Register(api, db.New(pool))
 
 	return api
 }
