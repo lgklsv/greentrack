@@ -26,6 +26,31 @@ components:
         - errors
         - skipped
       type: object
+    DailyTotal:
+      additionalProperties: false
+      properties:
+        date:
+          format: date
+          type: string
+        value:
+          format: double
+          type: number
+      required:
+        - date
+        - value
+      type: object
+    DepartmentTotal:
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+        value:
+          format: double
+          type: number
+      required:
+        - name
+        - value
+      type: object
     ErrorDetail:
       additionalProperties: false
       properties:
@@ -85,6 +110,25 @@ components:
           format: uri
           type: string
       type: object
+    GetSummaryOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/GetSummaryOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        metrics:
+          items:
+            $ref: "#/components/schemas/Metric"
+          type:
+            - array
+            - "null"
+      required:
+        - metrics
+      type: object
     HealthOutputBody:
       additionalProperties: false
       properties:
@@ -120,6 +164,43 @@ components:
             - "null"
       required:
         - uploads
+      type: object
+    Metric:
+      additionalProperties: false
+      properties:
+        daily:
+          items:
+            $ref: "#/components/schemas/DailyTotal"
+          type:
+            - array
+            - "null"
+        departments:
+          items:
+            $ref: "#/components/schemas/DepartmentTotal"
+          type:
+            - array
+            - "null"
+        name:
+          enum:
+            - electricity
+            - water
+            - recycling
+          type: string
+        previousTotal:
+          format: double
+          type: number
+        total:
+          format: double
+          type: number
+        unit:
+          type: string
+      required:
+        - name
+        - unit
+        - total
+        - previousTotal
+        - daily
+        - departments
       type: object
     RowError:
       additionalProperties: false
@@ -190,6 +271,42 @@ paths:
                 $ref: "#/components/schemas/ErrorModel"
           description: Error
       summary: Get health
+  /summary:
+    get:
+      operationId: get-summary
+      parameters:
+        - explode: false
+          in: query
+          name: from
+          required: true
+          schema:
+            examples:
+              - "2026-12-01"
+            format: date
+            type: string
+        - explode: false
+          in: query
+          name: to
+          required: true
+          schema:
+            examples:
+              - "2026-12-31"
+            format: date
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetSummaryOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Get summary
   /uploads:
     get:
       operationId: get-uploads

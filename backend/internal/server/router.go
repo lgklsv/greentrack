@@ -12,6 +12,7 @@ import (
 	"github.com/go-chi/cors"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/lgklsv/greentrack/backend/internal/config"
+	"github.com/lgklsv/greentrack/backend/internal/summary"
 	"github.com/lgklsv/greentrack/backend/internal/uploads"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/hlog"
@@ -67,6 +68,7 @@ func NewAPI(router chi.Router, pool *pgxpool.Pool) huma.API {
 	})
 
 	uploads.Register(api, uploads.NewService(pool))
+	summary.Register(api, summary.NewService(pool))
 
 	return api
 }
