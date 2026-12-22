@@ -9,13 +9,15 @@ import (
 	"github.com/danielgtaylor/huma/v2/adapters/humachi"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
+	"github.com/go-chi/cors"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/lgklsv/greentrack/backend/internal/config"
 	"github.com/lgklsv/greentrack/backend/internal/uploads"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/hlog"
 )
 
-func NewRouter(logger zerolog.Logger, pool *pgxpool.Pool) *chi.Mux {
+func NewRouter(logger zerolog.Logger, pool *pgxpool.Pool, cfg config.Config) *chi.Mux {
 	router := chi.NewRouter()
 
 	router.Use(
@@ -28,6 +30,11 @@ func NewRouter(logger zerolog.Logger, pool *pgxpool.Pool) *chi.Mux {
 				Msgf("%s %s %d", r.Method, r.URL.Path, status)
 		}),
 		middleware.Recoverer,
+		cors.Handler(cors.Options{
+			AllowedOrigins: cfg.CorsOrigins,
+			AllowedMethods: []string{"GET", "POST"},
+			AllowedHeaders: []string{"Accept", "Content-Type"},
+		}),
 	)
 
 	NewAPI(router, pool)

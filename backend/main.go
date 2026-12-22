@@ -50,7 +50,7 @@ func run(ctx context.Context, logger zerolog.Logger, cfg config.Config) error {
 		return fmt.Errorf("migrate database: %w", err)
 	}
 
-	router := server.NewRouter(logger, pool)
+	router := server.NewRouter(logger, pool, cfg)
 
 	err = http.ListenAndServe(":"+cfg.Port, router)
 	return fmt.Errorf("start server: %w", err)
