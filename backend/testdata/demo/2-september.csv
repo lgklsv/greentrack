@@ -1,0 +1,211 @@
+date,department,electricity_kwh,water_m3,recycling_kg
+2026-09-01,Engineering,522.2,15.9,37.4
+2026-09-01,Computer Science,345.2,9.4,22.7
+2026-09-01,Library,253.6,6.6,13.4
+2026-09-01,Administration,176.4,5.6,10.4
+2026-09-01,Student Housing,435.3,38.3,36.4
+2026-09-01,Sports Center,347.1,29.4,6.9
+2026-09-01,Cafeteria,329.6,21.7,37.5
+2026-09-02,Engineering,506.7,16.0,39.6
+2026-09-02,Computer Science,348.3,8.3,21.0
+2026-09-02,Library,254.9,7.0,16.3
+2026-09-02,Administration,176.0,5.7,10.7
+2026-09-02,Student Housing,406.9,38.6,36.0
+2026-09-02,Sports Center,333.8,30.1,8.0
+2026-09-02,Cafeteria,329.4,18.5,34.4
+2026-09-03,Engineering,562.9,16.1,32.8
+2026-09-03,Computer Science,349.6,10.0,25.3
+2026-09-03,Library,253.3,6.8,23.6
+2026-09-03,Administration,196.6,6.2,15.6
+2026-09-03,Student Housing,418.0,42.3,42.3
+2026-09-03,Sports Center,340.9,33.7,11.4
+2026-09-03,Cafeteria,335.7,23.6,42.0
+2026-09-04,Engineering,628.2,13.1,44.8
+2026-09-04,Computer Science,352.1,9.6,32.5
+2026-09-04,Library,275.3,5.9,27.3
+2026-09-04,Administration,207.1,6.0,17.8
+2026-09-04,Student Housing,417.8,37.8,53.8
+2026-09-04,Sports Center,389.8,30.9,14.4
+2026-09-04,Cafeteria,359.2,21.7,49.3
+2026-09-05,Engineering,450.6,9.3,25.1
+2026-09-05,Computer Science,354.0,8.3,26.0
+2026-09-05,Library,259.5,4.8,19.7
+2026-09-05,Administration,134.8,3.7,8.9
+2026-09-05,Student Housing,479.4,39.0,47.9
+2026-09-05,Sports Center,388.0,29.3,12.4
+2026-09-05,Cafeteria,253.2,15.0,34.0
+2026-09-06,Engineering,411.1,11.0,28.0
+2026-09-06,Computer Science,383.0,8.6,20.6
+2026-09-06,Library,259.0,5.9,19.9
+2026-09-06,Administration,144.1,4.4,10.3
+2026-09-06,Student Housing,481.2,40.6,37.3
+2026-09-06,Sports Center,368.0,28.4,12.5
+2026-09-06,Cafeteria,246.3,16.2,35.5
+2026-09-07,Engineering,542.1,12.7,38.6
+2026-09-07,Computer Science,432.9,10.0,21.2
+2026-09-07,Library,296.2,6.5,17.0
+2026-09-07,Administration,214.5,5.6,15.6
+2026-09-07,Student Housing,401.4,42.8,26.5
+2026-09-07,Sports Center,297.9,27.6,11.0
+2026-09-07,Cafeteria,316.8,23.0,29.1
+2026-09-08,Engineering,496.3,13.2,38.2
+2026-09-08,Computer Science,429.3,9.9,20.1
+2026-09-08,Library,270.9,6.7,14.1
+2026-09-08,Administration,184.0,5.6,10.7
+2026-09-08,Student Housing,444.5,38.9,28.6
+2026-09-08,Sports Center,307.9,27.1,11.1
+2026-09-08,Cafeteria,312.8,22.2,34.5
+2026-09-09,Engineering,494.0,12.2,35.7
+2026-09-09,Computer Science,407.3,9.9,25.4
+2026-09-09,Library,279.6,6.6,14.2
+2026-09-09,Administration,169.2,5.7,10.4
+2026-09-09,Student Housing,440.2,39.9,21.3
+2026-09-09,Sports Center,322.9,30.9,9.2
+2026-09-09,Cafeteria,270.2,22.3,25.9
+2026-09-10,Engineering,534.5,13.2,36.5
+2026-09-10,Computer Science,387.8,10.2,27.0
+2026-09-10,Library,269.4,6.1,20.9
+2026-09-10,Administration,182.4,6.2,14.6
+2026-09-10,Student Housing,422.9,43.5,34.4
+2026-09-10,Sports Center,318.8,28.3,10.1
+2026-09-10,Cafeteria,272.1,21.0,36.3
+2026-09-11,Engineering,609.3,14.3,36.5
+2026-09-11,Computer Science,444.6,10.4,29.8
+2026-09-11,Library,281.7,6.0,25.2
+2026-09-11,Administration,196.5,7.1,14.5
+2026-09-11,Student Housing,463.6,43.4,35.0
+2026-09-11,Sports Center,355.2,30.8,11.5
+2026-09-11,Cafeteria,301.1,23.0,45.3
+2026-09-12,Engineering,443.9,12.2,38.2
+2026-09-12,Computer Science,389.7,9.5,27.1
+2026-09-12,Library,220.3,5.0,25.4
+2026-09-12,Administration,118.8,4.2,14.8
+2026-09-12,Student Housing,452.8,43.0,47.4
+2026-09-12,Sports Center,320.6,31.3,13.1
+2026-09-12,Cafeteria,204.3,15.1,38.6
+2026-09-13,Engineering,415.9,11.4,28.1
+2026-09-13,Computer Science,362.7,9.2,22.7
+2026-09-13,Library,221.8,6.0,22.5
+2026-09-13,Administration,115.3,4.2,11.1
+2026-09-13,Student Housing,456.2,36.0,36.2
+2026-09-13,Sports Center,296.7,27.3,11.5
+2026-09-13,Cafeteria,177.1,13.1,34.5
+2026-09-14,Engineering,477.6,10.2,37.2
+2026-09-14,Computer Science,389.1,8.4,25.2
+2026-09-14,Library,233.8,6.3,27.0
+2026-09-14,Administration,171.9,5.4,16.4
+2026-09-14,Student Housing,455.2,32.2,40.4
+2026-09-14,Sports Center,278.9,25.0,12.7
+2026-09-14,Cafeteria,271.8,16.2,45.3
+2026-09-15,Engineering,476.2,10.3,38.2
+2026-09-15,Computer Science,401.0,8.6,29.0
+2026-09-15,Library,221.4,5.0,28.4
+2026-09-15,Administration,206.9,5.5,15.8
+2026-09-15,Student Housing,408.4,30.7,49.9
+2026-09-15,Sports Center,302.1,27.9,15.8
+2026-09-15,Cafeteria,255.4,17.4,56.3
+2026-09-16,Engineering,487.7,10.9,46.9
+2026-09-16,Computer Science,411.6,9.1,33.9
+2026-09-16,Library,227.7,6.1,29.7
+2026-09-16,Administration,207.6,4.7,18.2
+2026-09-16,Student Housing,404.5,33.1,49.7
+2026-09-16,Sports Center,322.6,23.8,15.0
+2026-09-16,Cafeteria,271.0,18.2,68.0
+2026-09-17,Engineering,483.4,11.1,43.0
+2026-09-17,Computer Science,379.0,7.8,30.2
+2026-09-17,Library,238.4,5.9,29.2
+2026-09-17,Administration,190.2,4.6,18.2
+2026-09-17,Student Housing,463.0,30.6,44.3
+2026-09-17,Sports Center,326.3,24.2,15.5
+2026-09-17,Cafeteria,264.9,19.3,71.8
+2026-09-18,Engineering,539.2,12.3,45.0
+2026-09-18,Computer Science,387.5,6.5,31.2
+2026-09-18,Library,229.9,5.7,34.1
+2026-09-18,Administration,181.7,5.4,19.9
+2026-09-18,Student Housing,443.3,28.2,46.0
+2026-09-18,Sports Center,298.6,27.8,13.4
+2026-09-18,Cafeteria,270.7,20.6,65.0
+2026-09-19,Engineering,468.8,8.8,38.3
+2026-09-19,Computer Science,302.3,7.0,28.8
+2026-09-19,Library,216.2,5.0,25.5
+2026-09-19,Administration,128.5,4.2,12.5
+2026-09-19,Student Housing,460.8,36.0,52.5
+2026-09-19,Sports Center,308.1,26.0,14.5
+2026-09-19,Cafeteria,205.4,15.9,39.1
+2026-09-20,Engineering,519.0,9.6,34.1
+2026-09-20,Computer Science,376.4,7.6,21.7
+2026-09-20,Library,271.1,4.9,22.9
+2026-09-20,Administration,150.5,3.5,14.7
+2026-09-20,Student Housing,543.8,35.9,55.3
+2026-09-20,Sports Center,360.8,26.3,13.2
+2026-09-20,Cafeteria,217.4,14.5,34.8
+2026-09-21,Engineering,526.8,9.9,41.6
+2026-09-21,Computer Science,340.0,8.6,28.3
+2026-09-21,Library,269.5,4.7,23.2
+2026-09-21,Administration,173.0,4.4,15.9
+2026-09-21,Student Housing,420.1,36.6,39.3
+2026-09-21,Sports Center,330.1,28.9,12.0
+2026-09-21,Cafeteria,236.6,20.0,44.8
+2026-09-22,Engineering,480.7,11.6,41.8
+2026-09-22,Computer Science,341.7,8.4,32.8
+2026-09-22,Library,258.7,4.4,27.8
+2026-09-22,Administration,163.5,4.7,16.5
+2026-09-22,Student Housing,413.9,37.9,44.2
+2026-09-22,Sports Center,263.7,29.0,16.6
+2026-09-22,Cafeteria,255.0,21.3,51.6
+2026-09-23,Engineering,492.2,12.8,37.2
+2026-09-23,Computer Science,368.2,9.9,28.3
+2026-09-23,Library,253.8,5.3,25.4
+2026-09-23,Administration,202.3,5.7,11.7
+2026-09-23,Student Housing,433.5,40.8,42.5
+2026-09-23,Sports Center,265.0,32.8,13.5
+2026-09-23,Cafeteria,299.0,21.4,55.3
+2026-09-24,Engineering,554.4,13.8,30.7
+2026-09-24,Computer Science,361.0,9.1,29.4
+2026-09-24,Library,252.7,6.1,19.2
+2026-09-24,Administration,190.0,5.6,15.5
+2026-09-24,Student Housing,457.3,38.8,40.8
+2026-09-24,Sports Center,320.0,30.3,15.2
+2026-09-24,Cafeteria,314.3,21.9,65.2
+2026-09-25,Engineering,560.8,12.6,34.4
+2026-09-25,Computer Science,416.2,10.4,30.5
+2026-09-25,Library,316.8,6.2,19.8
+2026-09-25,Administration,206.1,5.4,15.9
+2026-09-25,Student Housing,552.8,39.4,40.9
+2026-09-25,Sports Center,376.7,32.8,15.5
+2026-09-25,Cafeteria,337.6,21.6,62.8
+2026-09-26,Engineering,435.9,9.2,32.1
+2026-09-26,Computer Science,381.1,8.2,31.3
+2026-09-26,Library,253.8,5.1,19.4
+2026-09-26,Administration,143.7,3.6,14.5
+2026-09-26,Student Housing,550.6,34.6,47.4
+2026-09-26,Sports Center,353.0,29.9,17.1
+2026-09-26,Cafeteria,219.1,13.2,48.3
+2026-09-27,Engineering,458.9,9.3,39.7
+2026-09-27,Computer Science,376.2,7.3,30.2
+2026-09-27,Library,262.1,5.3,20.4
+2026-09-27,Administration,138.9,3.8,14.7
+2026-09-27,Student Housing,512.1,40.3,59.8
+2026-09-27,Sports Center,328.9,31.2,19.4
+2026-09-27,Cafeteria,222.4,12.6,49.4
+2026-09-28,Engineering,505.1,11.8,36.9
+2026-09-28,Computer Science,411.6,7.8,31.5
+2026-09-28,Library,275.3,5.7,26.7
+2026-09-28,Administration,177.9,5.3,16.4
+2026-09-28,Student Housing,498.1,38.2,49.2
+2026-09-28,Sports Center,318.3,29.6,13.9
+2026-09-28,Cafeteria,275.2,19.6,49.5
+2026-09-29,Engineering,453.9,12.1,30.6
+2026-09-29,Computer Science,386.0,9.2,24.8
+2026-09-29,Library,256.1,5.8,28.4
+2026-09-29,Administration,141.7,5.1,17.1
+2026-09-29,Student Housing,436.5,33.8,44.1
+2026-09-29,Sports Center,317.3,29.4,14.3
+2026-09-29,Cafeteria,249.3,24.3,58.4
+2026-09-30,Engineering,435.5,11.0,26.7
+2026-09-30,Computer Science,360.5,9.7,27.2
+2026-09-30,Library,267.2,5.7,28.0
+2026-09-30,Administration,161.8,4.9,19.9
+2026-09-30,Student Housing,412.6,29.8,57.7
+2026-09-30,Sports Center,315.6,27.7,14.7
+2026-09-30,Cafeteria,297.8,21.0,64.1
