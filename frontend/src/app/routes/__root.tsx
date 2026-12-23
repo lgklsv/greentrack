@@ -1,10 +1,13 @@
 import { LinkProvider } from "@cloudflare/kumo";
 import { TanStackDevtools } from "@tanstack/react-devtools";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { RouterLink } from "#/shared/ui/router-link";
 import appCss from "../styles/index.css?url";
+
+const queryClient = new QueryClient();
 
 export const Route = createRootRoute({
 	head: () => ({
@@ -37,7 +40,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<HeadContent />
 			</head>
 			<body>
-				<LinkProvider component={RouterLink}>{children}</LinkProvider>
+				<QueryClientProvider client={queryClient}>
+					<LinkProvider component={RouterLink}>{children}</LinkProvider>
+				</QueryClientProvider>
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",

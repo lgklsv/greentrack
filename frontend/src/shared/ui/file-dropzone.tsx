@@ -1,40 +1,60 @@
 import { Button, cn, Text } from "@cloudflare/kumo";
 import { FileCsvIcon } from "@phosphor-icons/react";
-import { type DragEvent, useRef, useState } from "react";
+import { type DragEvent, type ReactNode, useRef, useState } from "react";
 
 type FileDropzoneProps = {
 	/** File extension to accept, e.g. ".csv". */
 	accept: string;
 	title: string;
-	onFilesSelected: (files: File[]) => void;
+	maxSizeMb: number;
+	file: File | undefined;
+	onFileSelected: (file: File) => void;
+	disabled?: boolean;
+	/** Rendered next to the browse button once a file is selected. */
+	action?: ReactNode;
 };
+
+function formatSize(bytes: number) {
+	return bytes < 1024 * 1024
+		? `${Math.ceil(bytes / 1024)} KB`
+		: `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
 
 export function FileDropzone({
 	accept,
 	title,
-	onFilesSelected,
+	maxSizeMb,
+	file,
+	onFileSelected,
+	disabled = false,
+	action,
 }: FileDropzoneProps) {
 	const inputRef = useRef<HTMLInputElement>(null);
 	const [isDragging, setIsDragging] = useState(false);
 	const [error, setError] = useState<string>();
 
+	function validate(files: File[]) {
+		if (files.length > 1) return "Select one file at a time.";
+		if (!files[0].name.toLowerCase().endsWith(accept)) {
+			return `Only ${accept} files are supported.`;
+		}
+		if (files[0].size > maxSizeMb * 1024 * 1024) {
+			return `The file must be smaller than ${maxSizeMb} MB.`;
+		}
+	}
+
 	function handleFiles(fileList: FileList | null) {
 		const files = Array.from(fileList ?? []);
-		const accepted = files.filter((file) =>
-			file.name.toLowerCase().endsWith(accept),
-		);
+		if (disabled || files.length === 0) return;
 
-		setError(
-			accepted.length < files.length
-				? `Only ${accept} files are supported.`
-				: undefined,
-		);
-		if (accepted.length > 0) onFilesSelected(accepted);
+		const nextError = validate(files);
+		setError(nextError);
+		if (!nextError) onFileSelected(files[0]);
 	}
 
 	function handleDragOver(event: DragEvent<HTMLElement>) {
 		event.preventDefault();
-		setIsDragging(true);
+		if (!disabled) setIsDragging(true);
 	}
 
 	function handleDragLeave(event: DragEvent<HTMLElement>) {
@@ -56,26 +76,41 @@ export function FileDropzone({
 			onDragLeave={handleDragLeave}
 			onDrop={handleDrop}
 			className={cn(
-				"flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-6 py-16 text-center transition-colors",
+				"flex flex-col items-center gap-4 rounded-lg border-2 border-dashed p-6 text-center transition-colors sm:flex-row sm:text-left",
 				isDragging
 					? "border-kumo-brand bg-kumo-tint"
 					: "border-kumo-line bg-kumo-base",
 			)}
 		>
-			<FileCsvIcon className="size-10 text-kumo-subtle" />
-			<Text variant="heading" as="p">
-				{title}
-			</Text>
-			<Text variant="secondary">or</Text>
-			<Button variant="secondary" onClick={() => inputRef.current?.click()}>
-				Browse Files
-			</Button>
-			{error && <Text variant="error">{error}</Text>}
+			<FileCsvIcon className="size-10 shrink-0 text-kumo-subtle" />
+			<div className="min-w-0 flex-1 break-words">
+				<Text variant="heading" as="p">
+					{file ? file.name : title}
+				</Text>
+				{error ? (
+					<Text variant="error">{error}</Text>
+				) : (
+					<Text variant="secondary">
+						{file
+							? formatSize(file.size)
+							: `${accept} file, up to ${maxSizeMb} MB`}
+					</Text>
+				)}
+			</div>
+			<div className="flex shrink-0 flex-wrap justify-center gap-2">
+				<Button
+					variant="secondary"
+					disabled={disabled}
+					onClick={() => inputRef.current?.click()}
+				>
+					{file ? "Change File" : "Browse Files"}
+				</Button>
+				{file && action}
+			</div>
 			<input
 				ref={inputRef}
 				type="file"
 				accept={accept}
-				multiple
 				hidden
 				onChange={(event) => {
 					handleFiles(event.target.files);
