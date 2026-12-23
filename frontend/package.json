@@ -13,6 +13,7 @@
 		"format": "biome format",
 		"lint": "biome lint",
 		"check": "biome check",
+		"api:generate": "orval",
 		"deploy": "pnpm build && wrangler deploy"
 	},
 	"dependencies": {
@@ -20,10 +21,12 @@
 		"@phosphor-icons/react": "2.1.10",
 		"@tailwindcss/vite": "4.3.5",
 		"@tanstack/react-devtools": "0.10.15",
+		"@tanstack/react-query": "5.108.9",
 		"@tanstack/react-router": "1.171.0",
 		"@tanstack/react-router-devtools": "1.167.5",
 		"@tanstack/react-start": "1.170.1",
 		"echarts": "6.1.0",
+		"ky": "2.3.0",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"tailwindcss": "4.3.5"
@@ -35,6 +38,7 @@
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"@vitejs/plugin-react": "6.3.1",
+		"orval": "8.55.0",
 		"typescript": "7.0.2",
 		"vite": "8.4.2",
 		"wrangler": "4.173.1"

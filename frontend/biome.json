@@ -12,6 +12,7 @@
 			"**/.vscode/**/*",
 			"**/index.html",
 			"**/vite.config.ts",
+			"**/orval.config.ts",
 			"!**/dist",
 			"!**/routeTree.gen.ts",
 			"!**/*.css"
