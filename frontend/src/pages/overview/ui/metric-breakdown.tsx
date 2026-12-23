@@ -1,25 +1,18 @@
 import {
 	ChartPalette,
+	Empty,
 	LayerCard,
 	Select,
 	TimeseriesChart,
 } from "@cloudflare/kumo";
 import { useState } from "react";
+import { METRIC_LABELS } from "#/entities/metric/model/metric-labels";
+import type {
+	Metric,
+	MetricName,
+} from "#/shared/api/generated/greentrack.schemas";
+import { parseCalendarDate } from "#/shared/lib/calendar-date";
 import { echarts } from "#/shared/lib/echarts";
-
-type Metric = "electricity" | "water" | "recycling";
-
-const METRICS: Record<Metric, { label: string; unit: string; base: number }> = {
-	electricity: { label: "Electricity", unit: "kWh", base: 1400 },
-	water: { label: "Water", unit: "m³", base: 40 },
-	recycling: { label: "Recycling", unit: "kg", base: 130 },
-};
-
-const SELECT_ITEMS = {
-	electricity: METRICS.electricity.label,
-	water: METRICS.water.label,
-	recycling: METRICS.recycling.label,
-};
 
 const numberFormat = new Intl.NumberFormat("en-US", {
 	maximumFractionDigits: 1,
@@ -29,19 +22,10 @@ const dayFormat = new Intl.DateTimeFormat("en-US", {
 	day: "numeric",
 });
 
-function mockDailyValues(base: number): [number, number][] {
-	return Array.from({ length: 30 }, (_, index) => {
-		const day = new Date(2026, 10, index + 1);
-		const isWeekend = day.getDay() === 0 || day.getDay() === 6;
-		const wave = Math.sin(index * 1.7) * 0.12 + Math.cos(index * 0.6) * 0.08;
-		const value = base * (1 + wave) * (isWeekend ? 0.7 : 1);
-		return [day.getTime(), Math.round(value * 10) / 10];
-	});
-}
-
-export function MetricBreakdown() {
-	const [metric, setMetric] = useState<Metric>("electricity");
-	const { label, unit, base } = METRICS[metric];
+export function MetricBreakdown({ metrics }: { metrics: Metric[] }) {
+	const [selected, setSelected] = useState<MetricName>("electricity");
+	const metric = metrics.find((item) => item.name === selected);
+	const label = METRIC_LABELS[selected];
 
 	return (
 		<LayerCard>
@@ -51,30 +35,43 @@ export function MetricBreakdown() {
 					aria-label="Metric"
 					size="sm"
 					className="w-36"
-					value={metric}
-					onValueChange={(value) => setMetric((value as Metric) ?? metric)}
-					items={SELECT_ITEMS}
+					value={selected}
+					onValueChange={(value) =>
+						setSelected((value as MetricName) ?? selected)
+					}
+					items={METRIC_LABELS}
 				/>
 			</LayerCard.Secondary>
 			<LayerCard.Primary>
-				<TimeseriesChart
-					echarts={echarts}
-					type="bar"
-					height={300}
-					data={[
-						{
-							name: label,
-							data: mockDailyValues(base),
-							color: ChartPalette.categorical(0),
-						},
-					]}
-					xAxisTickFormat={(timestamp) => dayFormat.format(timestamp)}
-					tooltipTimestampFormat={(timestamp) => dayFormat.format(timestamp)}
-					tooltipValueFormat={(value) =>
-						`${numberFormat.format(value)} ${unit}`
-					}
-					ariaDescription={`Daily ${label.toLowerCase()} consumption`}
-				/>
+				{metric && metric.daily.length > 0 ? (
+					<TimeseriesChart
+						echarts={echarts}
+						type="bar"
+						height={300}
+						data={[
+							{
+								name: label,
+								data: metric.daily.map((day) => [
+									parseCalendarDate(day.date).getTime(),
+									day.value,
+								]),
+								color: ChartPalette.categorical(0),
+							},
+						]}
+						xAxisTickFormat={(timestamp) => dayFormat.format(timestamp)}
+						tooltipTimestampFormat={(timestamp) => dayFormat.format(timestamp)}
+						tooltipValueFormat={(value) =>
+							`${numberFormat.format(value)} ${metric.unit}`
+						}
+						ariaDescription={`Daily ${label.toLowerCase()} consumption`}
+					/>
+				) : (
+					<Empty
+						size="sm"
+						className="rounded-none border-none bg-transparent"
+						title={`No ${label.toLowerCase()} data for this period`}
+					/>
+				)}
 			</LayerCard.Primary>
 		</LayerCard>
 	);

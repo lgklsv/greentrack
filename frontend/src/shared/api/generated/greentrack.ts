@@ -18,8 +18,15 @@ import type {
 	UseMutationResult,
 	UseQueryOptions,
 	UseQueryResult,
+	UseSuspenseQueryOptions,
+	UseSuspenseQueryResult,
 } from "@tanstack/react-query";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+	queryOptions as queryOptionsBuilder,
+	useMutation,
+	useQuery,
+	useSuspenseQuery,
+} from "@tanstack/react-query";
 import type { ErrorType } from "../http-client.ts";
 
 import { httpClient } from "../http-client.ts";
@@ -354,6 +361,144 @@ export function useSummary<
 		TData,
 		TError
 	> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof summary>>, TError>;
+	};
+
+	return withQueryKey(query, queryOptions.queryKey);
+}
+
+export const getSummarySuspenseQueryOptions = <
+	TData = Awaited<ReturnType<typeof summary>>,
+	TError = ErrorType<ErrorModel>,
+>(
+	params: SummaryParams,
+	options?: {
+		query?: Partial<
+			UseSuspenseQueryOptions<
+				Awaited<ReturnType<typeof summary>>,
+				TError,
+				TData
+			>
+		>;
+		request?: SecondParameter<typeof httpClient>;
+	},
+) => {
+	const { query: queryOptions, request: requestOptions } = options ?? {};
+
+	const queryKey = queryOptions?.queryKey ?? getSummaryQueryKey(params);
+
+	const queryFn: QueryFunction<Awaited<ReturnType<typeof summary>>> = ({
+		signal,
+	}) => summary(params, { signal, ...requestOptions });
+
+	return queryOptionsBuilder({
+		queryKey,
+		...queryOptions,
+		queryFn: queryOptions?.queryFn ?? queryFn,
+	}) as UseSuspenseQueryOptions<
+		Awaited<ReturnType<typeof summary>>,
+		TError,
+		TData
+	> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof summary>>, TError>;
+	} & {
+		throwOnError?: ((this: never, error: TError) => boolean) & {
+			readonly __inferenceOnly: never;
+		};
+	};
+};
+
+export type SummarySuspenseQueryResult = NonNullable<
+	Awaited<ReturnType<typeof summary>>
+>;
+export type SummarySuspenseQueryError = ErrorType<ErrorModel>;
+
+/** @summary Get summary */
+export function useSummarySuspense<
+	TData = Awaited<ReturnType<typeof summary>>,
+	TError = ErrorType<ErrorModel>,
+>(
+	params: SummaryParams,
+	options: {
+		query: Partial<
+			UseSuspenseQueryOptions<
+				Awaited<ReturnType<typeof summary>>,
+				TError,
+				TData
+			>
+		>;
+		request?: SecondParameter<typeof httpClient>;
+	},
+	queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof summary>>, TError>;
+};
+/** @summary Get summary */
+export function useSummarySuspense<
+	TData = Awaited<ReturnType<typeof summary>>,
+	TError = ErrorType<ErrorModel>,
+>(
+	params: SummaryParams,
+	options?: {
+		query?: Partial<
+			UseSuspenseQueryOptions<
+				Awaited<ReturnType<typeof summary>>,
+				TError,
+				TData
+			>
+		>;
+		request?: SecondParameter<typeof httpClient>;
+	},
+	queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof summary>>, TError>;
+};
+/** @summary Get summary */
+export function useSummarySuspense<
+	TData = Awaited<ReturnType<typeof summary>>,
+	TError = ErrorType<ErrorModel>,
+>(
+	params: SummaryParams,
+	options?: {
+		query?: Partial<
+			UseSuspenseQueryOptions<
+				Awaited<ReturnType<typeof summary>>,
+				TError,
+				TData
+			>
+		>;
+		request?: SecondParameter<typeof httpClient>;
+	},
+	queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof summary>>, TError>;
+};
+/** @summary Get summary */
+export function useSummarySuspense<
+	TData = Awaited<ReturnType<typeof summary>>,
+	TError = ErrorType<ErrorModel>,
+>(
+	params: SummaryParams,
+	options?: {
+		query?: Partial<
+			UseSuspenseQueryOptions<
+				Awaited<ReturnType<typeof summary>>,
+				TError,
+				TData
+			>
+		>;
+		request?: SecondParameter<typeof httpClient>;
+	},
+	queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof summary>>, TError>;
+} {
+	const queryOptions = getSummarySuspenseQueryOptions(params, options);
+
+	const query = useSuspenseQuery(
+		queryOptions,
+		queryClient,
+	) as UseSuspenseQueryResult<TData, TError> & {
 		queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof summary>>, TError>;
 	};
 

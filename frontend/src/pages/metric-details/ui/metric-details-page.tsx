@@ -1,102 +1,42 @@
-import { type DateRange, Grid, LinkButton } from "@cloudflare/kumo";
-import { ArrowLeftIcon } from "@phosphor-icons/react";
-import { useParams } from "@tanstack/react-router";
-import { useState } from "react";
-import { PageHeader } from "#/shared/ui/page-header";
-import { getDefaultPeriod, PeriodPicker } from "#/shared/ui/period-picker";
+import { Grid } from "@cloudflare/kumo";
+import { useLoaderDeps, useParams } from "@tanstack/react-router";
+import { METRIC_LABELS } from "#/entities/metric/model/metric-labels";
+import { NoPeriodData } from "#/entities/metric/ui/no-period-data";
+import { useSummarySuspense } from "#/shared/api/generated/greentrack";
+import type { MetricName } from "#/shared/api/generated/greentrack.schemas";
 import { ConsumptionChart } from "./consumption-chart";
 import { DepartmentShareChart } from "./department-share-chart";
 import { MetricSummary } from "./metric-summary";
-import { RecordsTable } from "./records-table";
 
-const METRICS: Record<
-	string,
-	{
-		label: string;
-		unit: string;
-		total: number;
-		dailyAverage: number;
-		peak: number;
-		departments: number[];
-	}
-> = {
-	electricity: {
-		label: "Electricity",
-		unit: "kWh",
-		total: 42580,
-		dailyAverage: 1419.3,
-		peak: 1840,
-		departments: [14820, 11240, 7360, 5410, 3750],
-	},
-	water: {
-		label: "Water",
-		unit: "m³",
-		total: 1240,
-		dailyAverage: 41.3,
-		peak: 58.6,
-		departments: [412, 268, 195, 174, 191],
-	},
-	recycling: {
-		label: "Recycling",
-		unit: "kg",
-		total: 3850,
-		dailyAverage: 128.3,
-		peak: 176.4,
-		departments: [1180, 940, 760, 520, 450],
-	},
-};
-
-const DEPARTMENT_NAMES = [
-	"Engineering",
-	"Computer Science",
-	"Library",
-	"Administration",
-	"Student Housing",
-];
+const ROUTE_ID = "/_app/metrics/$metric/";
 
 export function MetricDetailsPage() {
-	const { metric } = useParams({ from: "/_app/metrics/$metric" });
-	const { label, unit, total, dailyAverage, peak, departments } =
-		METRICS[metric];
-	const departmentValues = DEPARTMENT_NAMES.map((name, index) => ({
-		name,
-		value: departments[index],
-	}));
-	const [period, setPeriod] = useState<DateRange | undefined>(getDefaultPeriod);
+	// The route only accepts known metric names.
+	const name = useParams({ from: ROUTE_ID }).metric as MetricName;
+	const label = METRIC_LABELS[name];
+	const params = useLoaderDeps({ from: ROUTE_ID });
+	const { metrics } = useSummarySuspense(params).data;
+	const metric = metrics.find((item) => item.name === name);
 
+	if (!metric || metric.daily.length === 0) {
+		return (
+			<NoPeriodData title={`No ${label.toLowerCase()} data for this period`} />
+		);
+	}
+
+	const { unit, total, daily, departments } = metric;
 	return (
-		<div className="flex flex-col gap-6">
-			<PageHeader
-				title={label}
-				leading={
-					<LinkButton
-						href="/"
-						variant="outline"
-						shape="square"
-						icon={ArrowLeftIcon}
-						aria-label="Back to overview"
-					/>
-				}
-				actions={<PeriodPicker value={period} onChange={setPeriod} />}
-			/>
-
+		<>
 			<MetricSummary
 				unit={unit}
 				total={total}
-				dailyAverage={dailyAverage}
-				peak={peak}
+				dailyAverage={total / daily.length}
+				peak={Math.max(...daily.map((day) => day.value))}
 			/>
-
 			<Grid variant="2-1" gap="sm">
-				<ConsumptionChart
-					label={label}
-					unit={unit}
-					dailyAverage={dailyAverage}
-				/>
-				<DepartmentShareChart unit={unit} departments={departmentValues} />
+				<ConsumptionChart label={label} unit={unit} daily={daily} />
+				<DepartmentShareChart unit={unit} departments={departments} />
 			</Grid>
-
-			<RecordsTable label={label} unit={unit} departments={departmentValues} />
-		</div>
+		</>
 	);
 }

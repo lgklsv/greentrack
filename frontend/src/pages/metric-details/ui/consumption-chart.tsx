@@ -1,11 +1,13 @@
 import { ChartPalette, LayerCard, TimeseriesChart } from "@cloudflare/kumo";
+import type { DailyTotal } from "#/shared/api/generated/greentrack.schemas";
+import { parseCalendarDate } from "#/shared/lib/calendar-date";
 import { echarts } from "#/shared/lib/echarts";
 import { useElementHeight } from "#/shared/lib/use-element-height";
 
 type ConsumptionChartProps = {
 	label: string;
 	unit: string;
-	dailyAverage: number;
+	daily: DailyTotal[];
 };
 
 const numberFormat = new Intl.NumberFormat("en-US", {
@@ -16,20 +18,10 @@ const dayFormat = new Intl.DateTimeFormat("en-US", {
 	day: "numeric",
 });
 
-function mockDailyValues(base: number): [number, number][] {
-	return Array.from({ length: 30 }, (_, index) => {
-		const day = new Date(2026, 10, index + 1);
-		const isWeekend = day.getDay() === 0 || day.getDay() === 6;
-		const wave = Math.sin(index * 1.7) * 0.12 + Math.cos(index * 0.6) * 0.08;
-		const value = base * (1 + wave) * (isWeekend ? 0.7 : 1);
-		return [day.getTime(), Math.round(value * 10) / 10];
-	});
-}
-
 export function ConsumptionChart({
 	label,
 	unit,
-	dailyAverage,
+	daily,
 }: ConsumptionChartProps) {
 	const [chartAreaRef, chartHeight] = useElementHeight<HTMLDivElement>();
 
@@ -47,7 +39,10 @@ export function ConsumptionChart({
 						data={[
 							{
 								name: label,
-								data: mockDailyValues(dailyAverage),
+								data: daily.map((day) => [
+									parseCalendarDate(day.date).getTime(),
+									day.value,
+								]),
 								color: ChartPalette.categorical(0),
 							},
 						]}

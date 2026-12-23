@@ -10,18 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
-import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppOverviewRouteImport } from './routes/_app/_overview'
 import { Route as AppReportsRouteImport } from './routes/_app/reports'
 import { Route as AppUploadRouteImport } from './routes/_app/upload'
+import { Route as AppOverviewIndexRouteImport } from './routes/_app/_overview/index'
 import { Route as AppMetricsMetricRouteImport } from './routes/_app/metrics/$metric'
+import { Route as AppMetricsMetricIndexRouteImport } from './routes/_app/metrics/$metric/index'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppIndexRoute = AppIndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AppOverviewRoute = AppOverviewRouteImport.update({
+  id: '/_overview',
   getParentRoute: () => AppRoute,
 } as any)
 const AppReportsRoute = AppReportsRouteImport.update({
@@ -34,44 +35,60 @@ const AppUploadRoute = AppUploadRouteImport.update({
   path: '/upload',
   getParentRoute: () => AppRoute,
 } as any)
+const AppOverviewIndexRoute = AppOverviewIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppOverviewRoute,
+} as any)
 const AppMetricsMetricRoute = AppMetricsMetricRouteImport.update({
   id: '/metrics/$metric',
   path: '/metrics/$metric',
   getParentRoute: () => AppRoute,
 } as any)
+const AppMetricsMetricIndexRoute = AppMetricsMetricIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppMetricsMetricRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppIndexRoute
+  '/': typeof AppOverviewIndexRoute
   '/reports': typeof AppReportsRoute
   '/upload': typeof AppUploadRoute
-  '/metrics/$metric': typeof AppMetricsMetricRoute
+  '/metrics/$metric': typeof AppMetricsMetricRouteWithChildren
+  '/metrics/$metric/': typeof AppMetricsMetricIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof AppOverviewIndexRoute
   '/reports': typeof AppReportsRoute
   '/upload': typeof AppUploadRoute
-  '/': typeof AppIndexRoute
-  '/metrics/$metric': typeof AppMetricsMetricRoute
+  '/metrics/$metric': typeof AppMetricsMetricIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/_app/_overview': typeof AppOverviewRouteWithChildren
   '/_app/reports': typeof AppReportsRoute
   '/_app/upload': typeof AppUploadRoute
-  '/_app/': typeof AppIndexRoute
-  '/_app/metrics/$metric': typeof AppMetricsMetricRoute
+  '/_app/metrics/$metric': typeof AppMetricsMetricRouteWithChildren
+  '/_app/_overview/': typeof AppOverviewIndexRoute
+  '/_app/metrics/$metric/': typeof AppMetricsMetricIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/reports' | '/upload' | '/metrics/$metric'
+  fullPaths:
+    '/' | '/reports' | '/upload' | '/metrics/$metric' | '/metrics/$metric/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/reports' | '/upload' | '/' | '/metrics/$metric'
+  to: '/' | '/reports' | '/upload' | '/metrics/$metric'
   id:
     | '__root__'
     | '/_app'
+    | '/_app/_overview'
     | '/_app/reports'
     | '/_app/upload'
-    | '/_app/'
     | '/_app/metrics/$metric'
+    | '/_app/_overview/'
+    | '/_app/metrics/$metric/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -87,11 +104,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/': {
-      id: '/_app/'
-      path: '/'
+    '/_app/_overview': {
+      id: '/_app/_overview'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof AppIndexRouteImport
+      preLoaderRoute: typeof AppOverviewRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/reports': {
@@ -108,6 +125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppUploadRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/_overview/': {
+      id: '/_app/_overview/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof AppOverviewIndexRouteImport
+      parentRoute: typeof AppOverviewRoute
+    }
     '/_app/metrics/$metric': {
       id: '/_app/metrics/$metric'
       path: '/metrics/$metric'
@@ -115,21 +139,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppMetricsMetricRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/metrics/$metric/': {
+      id: '/_app/metrics/$metric/'
+      path: '/'
+      fullPath: '/metrics/$metric/'
+      preLoaderRoute: typeof AppMetricsMetricIndexRouteImport
+      parentRoute: typeof AppMetricsMetricRoute
+    }
   }
 }
 
+interface AppOverviewRouteChildren {
+  AppOverviewIndexRoute: typeof AppOverviewIndexRoute
+}
+
+const AppOverviewRouteChildren: AppOverviewRouteChildren = {
+  AppOverviewIndexRoute: AppOverviewIndexRoute,
+}
+
+const AppOverviewRouteWithChildren = AppOverviewRoute._addFileChildren(
+  AppOverviewRouteChildren,
+)
+
+interface AppMetricsMetricRouteChildren {
+  AppMetricsMetricIndexRoute: typeof AppMetricsMetricIndexRoute
+}
+
+const AppMetricsMetricRouteChildren: AppMetricsMetricRouteChildren = {
+  AppMetricsMetricIndexRoute: AppMetricsMetricIndexRoute,
+}
+
+const AppMetricsMetricRouteWithChildren =
+  AppMetricsMetricRoute._addFileChildren(AppMetricsMetricRouteChildren)
+
 interface AppRouteChildren {
+  AppOverviewRoute: typeof AppOverviewRouteWithChildren
   AppReportsRoute: typeof AppReportsRoute
   AppUploadRoute: typeof AppUploadRoute
-  AppIndexRoute: typeof AppIndexRoute
-  AppMetricsMetricRoute: typeof AppMetricsMetricRoute
+  AppMetricsMetricRoute: typeof AppMetricsMetricRouteWithChildren
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppOverviewRoute: AppOverviewRouteWithChildren,
   AppReportsRoute: AppReportsRoute,
   AppUploadRoute: AppUploadRoute,
-  AppIndexRoute: AppIndexRoute,
-  AppMetricsMetricRoute: AppMetricsMetricRoute,
+  AppMetricsMetricRoute: AppMetricsMetricRouteWithChildren,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

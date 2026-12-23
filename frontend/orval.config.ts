@@ -28,6 +28,9 @@ export default defineConfig({
 					path: "src/shared/api/http-client.ts",
 					name: "httpClient",
 				},
+				operations: {
+					summary: { query: { useSuspenseQuery: true } },
+				},
 				fetch: { includeHttpResponseReturnType: false },
 			},
 		},

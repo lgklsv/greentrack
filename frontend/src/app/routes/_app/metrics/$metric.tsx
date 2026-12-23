@@ -1,13 +1,17 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { MetricDetailsPage } from "#/pages/metric-details/ui/metric-details-page";
-
-const METRICS = ["electricity", "water", "recycling"] as const;
+import {
+	createFileRoute,
+	notFound,
+	retainSearchParams,
+} from "@tanstack/react-router";
+import { validatePeriodSearch } from "#/entities/metric/model/period-search";
+import { MetricDetailsLayout } from "#/pages/metric-details/ui/metric-details-layout";
+import { MetricName } from "#/shared/api/generated/greentrack.schemas";
 
 export const Route = createFileRoute("/_app/metrics/$metric")({
+	validateSearch: validatePeriodSearch,
+	search: { middlewares: [retainSearchParams(["from", "to"])] },
 	beforeLoad: ({ params }) => {
-		if (!(METRICS as readonly string[]).includes(params.metric)) {
-			throw notFound();
-		}
+		if (!Object.hasOwn(MetricName, params.metric)) throw notFound();
 	},
-	component: MetricDetailsPage,
+	component: MetricDetailsLayout,
 });

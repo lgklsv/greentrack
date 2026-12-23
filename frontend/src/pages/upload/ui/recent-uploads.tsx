@@ -1,7 +1,6 @@
 import {
 	Badge,
 	type BadgeVariant,
-	Button,
 	cn,
 	Empty,
 	LayerCard,
@@ -14,6 +13,7 @@ import type {
 	Upload,
 	UploadStatus,
 } from "#/shared/api/generated/greentrack.schemas";
+import { LoadError } from "#/shared/ui/load-error";
 
 const STATUS_BADGES: Record<
 	UploadStatus,
@@ -58,16 +58,12 @@ function RecentUploadsContent() {
 	}
 	if (!data) {
 		return (
-			<Empty
-				size="sm"
+			<LoadError
 				className="rounded-none border-none bg-transparent"
 				title="Could not load uploads"
-				description={getErrorMessage(error)}
-				contents={
-					<Button loading={isFetching} onClick={() => refetch()}>
-						Try Again
-					</Button>
-				}
+				message={getErrorMessage(error)}
+				isRetrying={isFetching}
+				onRetry={() => refetch()}
 			/>
 		);
 	}

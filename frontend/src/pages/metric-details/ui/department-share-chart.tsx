@@ -1,9 +1,10 @@
 import { Chart, ChartPalette, LayerCard, Text } from "@cloudflare/kumo";
+import type { DepartmentTotal } from "#/shared/api/generated/greentrack.schemas";
 import { echarts } from "#/shared/lib/echarts";
 
 type DepartmentShareChartProps = {
 	unit: string;
-	departments: { name: string; value: number }[];
+	departments: DepartmentTotal[];
 };
 
 const numberFormat = new Intl.NumberFormat("en-US", {
@@ -11,7 +12,7 @@ const numberFormat = new Intl.NumberFormat("en-US", {
 });
 const MAX_SLICES = 5;
 
-function groupSmallDepartments(departments: { name: string; value: number }[]) {
+function groupSmallDepartments(departments: DepartmentTotal[]) {
 	const sorted = [...departments].sort((a, b) => b.value - a.value);
 	if (sorted.length <= MAX_SLICES) return sorted;
 
@@ -74,7 +75,7 @@ export function DepartmentShareChart({
 							/>
 							<Text size="sm">{item.name}</Text>
 							<span className="ml-auto text-sm text-kumo-subtle tabular-nums">
-								{percentFormat.format(item.value / total)}
+								{percentFormat.format(total > 0 ? item.value / total : 0)}
 							</span>
 						</li>
 					))}
