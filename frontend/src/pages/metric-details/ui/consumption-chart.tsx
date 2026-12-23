@@ -1,4 +1,4 @@
-import { ChartPalette, LayerCard, TimeseriesChart } from "@cloudflare/kumo";
+import { LayerCard, TimeseriesChart } from "@cloudflare/kumo";
 import type { DailyTotal } from "#/shared/api/generated/greentrack.schemas";
 import { parseCalendarDate } from "#/shared/lib/calendar-date";
 import { echarts } from "#/shared/lib/echarts";
@@ -7,6 +7,7 @@ import { useElementHeight } from "#/shared/lib/use-element-height";
 type ConsumptionChartProps = {
 	label: string;
 	unit: string;
+	color: string;
 	daily: DailyTotal[];
 };
 
@@ -21,6 +22,7 @@ const dayFormat = new Intl.DateTimeFormat("en-US", {
 export function ConsumptionChart({
 	label,
 	unit,
+	color,
 	daily,
 }: ConsumptionChartProps) {
 	const [chartAreaRef, chartHeight] = useElementHeight<HTMLDivElement>();
@@ -43,7 +45,7 @@ export function ConsumptionChart({
 									parseCalendarDate(day.date).getTime(),
 									day.value,
 								]),
-								color: ChartPalette.categorical(0),
+								color,
 							},
 						]}
 						xAxisTickFormat={(timestamp) => dayFormat.format(timestamp)}

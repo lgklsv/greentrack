@@ -1,11 +1,6 @@
-import {
-	ChartPalette,
-	Empty,
-	LayerCard,
-	Select,
-	TimeseriesChart,
-} from "@cloudflare/kumo";
+import { Empty, LayerCard, Select, TimeseriesChart } from "@cloudflare/kumo";
 import { useState } from "react";
+import { METRIC_COLORS } from "#/entities/metric/model/metric-colors";
 import { METRIC_LABELS } from "#/entities/metric/model/metric-labels";
 import type {
 	Metric,
@@ -55,7 +50,7 @@ export function MetricBreakdown({ metrics }: { metrics: Metric[] }) {
 									parseCalendarDate(day.date).getTime(),
 									day.value,
 								]),
-								color: ChartPalette.categorical(0),
+								color: METRIC_COLORS[selected],
 							},
 						]}
 						xAxisTickFormat={(timestamp) => dayFormat.format(timestamp)}

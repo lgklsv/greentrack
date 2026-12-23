@@ -1,5 +1,6 @@
 import { Grid } from "@cloudflare/kumo";
 import { useLoaderDeps, useParams } from "@tanstack/react-router";
+import { METRIC_COLORS } from "#/entities/metric/model/metric-colors";
 import { METRIC_LABELS } from "#/entities/metric/model/metric-labels";
 import { NoPeriodData } from "#/entities/metric/ui/no-period-data";
 import { useSummarySuspense } from "#/shared/api/generated/greentrack";
@@ -34,7 +35,12 @@ export function MetricDetailsPage() {
 				peak={Math.max(...daily.map((day) => day.value))}
 			/>
 			<Grid variant="2-1" gap="sm">
-				<ConsumptionChart label={label} unit={unit} daily={daily} />
+				<ConsumptionChart
+					label={label}
+					unit={unit}
+					color={METRIC_COLORS[name]}
+					daily={daily}
+				/>
 				<DepartmentShareChart unit={unit} departments={departments} />
 			</Grid>
 		</>
