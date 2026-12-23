@@ -49,8 +49,11 @@ func newUpload(u db.DataUpload) Upload {
 func Register(api huma.API, service *Service) {
 	h := &Handler{service: service}
 
-	huma.Get(api, "/uploads", h.ListUploads)
+	huma.Get(api, "/uploads", h.ListUploads, func(o *huma.Operation) {
+		o.OperationID = "list-uploads"
+	})
 	huma.Post(api, "/uploads", h.CreateUpload, func(o *huma.Operation) {
+		o.OperationID = "upload-csv"
 		o.MaxBodyBytes = 5 << 20
 	})
 }

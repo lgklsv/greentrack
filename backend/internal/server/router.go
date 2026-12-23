@@ -50,6 +50,8 @@ type HealthOutput struct {
 }
 
 func NewAPI(router chi.Router, pool *pgxpool.Pool) huma.API {
+	huma.DefaultArrayNullable = false
+
 	config := huma.DefaultConfig("GreenTrack API", "1.0.0")
 	config.DocsRenderer = huma.DocsRendererSwaggerUI
 
@@ -65,6 +67,8 @@ func NewAPI(router chi.Router, pool *pgxpool.Pool) huma.API {
 		out := &HealthOutput{}
 		out.Body.Status = "ok"
 		return out, nil
+	}, func(o *huma.Operation) {
+		o.OperationID = "health"
 	})
 
 	uploads.Register(api, uploads.NewService(pool))

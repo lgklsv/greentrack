@@ -15,7 +15,9 @@ type Handler struct {
 func Register(api huma.API, service *Service) {
 	h := &Handler{service: service}
 
-	huma.Get(api, "/summary", h.GetSummary)
+	huma.Get(api, "/summary", h.GetSummary, func(o *huma.Operation) {
+		o.OperationID = "summary"
+	})
 }
 
 type GetSummaryInput struct {

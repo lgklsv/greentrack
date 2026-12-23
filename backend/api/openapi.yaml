@@ -13,9 +13,7 @@ components:
         errors:
           items:
             $ref: "#/components/schemas/RowError"
-          type:
-            - array
-            - "null"
+          type: array
         skipped:
           format: int64
           type: integer
@@ -82,9 +80,7 @@ components:
           description: Optional list of individual error details
           items:
             $ref: "#/components/schemas/ErrorDetail"
-          type:
-            - array
-            - "null"
+          type: array
         instance:
           description: A URI reference that identifies the specific occurrence of the problem.
           examples:
@@ -123,9 +119,7 @@ components:
         metrics:
           items:
             $ref: "#/components/schemas/Metric"
-          type:
-            - array
-            - "null"
+          type: array
       required:
         - metrics
       type: object
@@ -159,9 +153,7 @@ components:
         uploads:
           items:
             $ref: "#/components/schemas/Upload"
-          type:
-            - array
-            - "null"
+          type: array
       required:
         - uploads
       type: object
@@ -171,15 +163,11 @@ components:
         daily:
           items:
             $ref: "#/components/schemas/DailyTotal"
-          type:
-            - array
-            - "null"
+          type: array
         departments:
           items:
             $ref: "#/components/schemas/DepartmentTotal"
-          type:
-            - array
-            - "null"
+          type: array
         name:
           enum:
             - electricity
@@ -256,7 +244,7 @@ openapi: 3.1.0
 paths:
   /health:
     get:
-      operationId: get-health
+      operationId: health
       responses:
         "200":
           content:
@@ -273,7 +261,7 @@ paths:
       summary: Get health
   /summary:
     get:
-      operationId: get-summary
+      operationId: summary
       parameters:
         - explode: false
           in: query
@@ -309,7 +297,7 @@ paths:
       summary: Get summary
   /uploads:
     get:
-      operationId: get-uploads
+      operationId: list-uploads
       parameters:
         - explode: false
           in: query
@@ -347,7 +335,7 @@ paths:
           description: Error
       summary: Get uploads
     post:
-      operationId: post-uploads
+      operationId: upload-csv
       requestBody:
         content:
           multipart/form-data:
